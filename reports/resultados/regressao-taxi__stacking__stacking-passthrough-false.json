@@ -1,0 +1,36 @@
+{
+  "problema": "regressao_taxi",
+  "tecnica": "stacking",
+  "modelo": "Stacking (passthrough=False)",
+  "parametros": {
+    "estimadores_base": [
+      "HuberRegressor(max_iter=1000)",
+      "RandomForestRegressor(n_estimators=500, max_depth=8)",
+      "GradientBoostingRegressor(n_estimators=200)"
+    ],
+    "meta_estimador": "Ridge(alpha=1.0)",
+    "cv_interno": 5,
+    "passthrough": false
+  },
+  "cv": {
+    "cv_rmse_media": 9.498305143453887,
+    "cv_rmse_dp": 2.571291058924235,
+    "cv_mae_media": 2.2546684437230695,
+    "cv_mae_dp": 0.7525101197609614,
+    "cv_r2_media": 0.94360971109289,
+    "cv_r2_dp": 0.027916540952575376,
+    "cv_folds": 5
+  },
+  "teste": {
+    "rmse": 7.541706520371913,
+    "mae": 2.0261981532533557,
+    "medae": 0.7885420714889264,
+    "r2": 0.9738262943472115,
+    "mape_pct": 2.7949449608865744,
+    "rmse_regulares": 1.4149186498958557,
+    "mae_regulares": 0.9886796853182869
+  },
+  "tempo_treino_s": 4.008913799887523,
+  "data_execucao": "2026-12-15T11:33:53",
+  "observacoes": "Stacking com validação interna de 5 folds; CV externa K-fold(5) e holdout de teste. Variante escolhida pela CV: passthrough=False."
+}

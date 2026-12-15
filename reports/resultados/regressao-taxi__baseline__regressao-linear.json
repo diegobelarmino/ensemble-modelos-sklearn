@@ -1,0 +1,29 @@
+{
+  "problema": "regressao_taxi",
+  "tecnica": "baseline",
+  "modelo": "Regressao Linear",
+  "parametros": {
+    "modelo": "Regressao Linear"
+  },
+  "cv": {
+    "cv_rmse_media": 14.872731727079218,
+    "cv_rmse_dp": 4.782078424227794,
+    "cv_mae_media": 9.001479835141165,
+    "cv_mae_dp": 0.4058506311941514,
+    "cv_r2_media": 0.870960248949654,
+    "cv_r2_dp": 0.03506766792975296,
+    "cv_folds": 5
+  },
+  "teste": {
+    "rmse": 14.453933533271456,
+    "mae": 8.673319020995342,
+    "medae": 5.8269643029015015,
+    "r2": 0.9038613400600881,
+    "mape_pct": 20.41684260051188,
+    "rmse_regulares": 9.586280427114435,
+    "mae_regulares": 7.3683746766533025
+  },
+  "tempo_treino_s": 0.000793500104919076,
+  "data_execucao": "2026-12-15T11:29:03",
+  "observacoes": "Modelo de referência (baseline) para o dataset Taxi."
+}

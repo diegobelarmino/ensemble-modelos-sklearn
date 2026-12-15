@@ -1,0 +1,33 @@
+{
+  "problema": "classificacao_airline",
+  "tecnica": "bagging",
+  "modelo": "Bagging (Arvore de Decisao)",
+  "parametros": {
+    "estimator__max_depth": 20,
+    "n_estimators": 100,
+    "bootstrap": true,
+    "max_samples": 1.0,
+    "estimador_base": "DecisionTreeClassifier(random_state=SEED)"
+  },
+  "cv": {
+    "cv_acuracia_media": 0.9615414169093436,
+    "cv_acuracia_dp": 0.0010699299808098906,
+    "cv_f1_media": 0.9548821199666324,
+    "cv_f1_dp": 0.0012900206347160493,
+    "cv_roc_auc_media": 0.9939842552697218,
+    "cv_roc_auc_dp": 0.0005019126930726063,
+    "cv_folds": 5
+  },
+  "teste": {
+    "acuracia": 0.9624268555589776,
+    "precisao": 0.9715965626413388,
+    "recall": 0.9419451021660966,
+    "f1": 0.956541098940244,
+    "roc_auc": 0.9940111479088616,
+    "pr_auc": 0.9929859930298327,
+    "brier": 0.027766456481047197
+  },
+  "tempo_treino_s": 2.9701693058013916,
+  "data_execucao": "2026-12-15T11:28:05",
+  "observacoes": "Busca em grade 2x2 com CV estratificada de 3 folds otimizando F1; avaliação final por CV 5-fold e holdout de teste."
+}

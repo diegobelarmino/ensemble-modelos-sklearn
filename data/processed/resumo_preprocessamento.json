@@ -1,0 +1,102 @@
+{
+  "airline": {
+    "linhas_treino": 103904,
+    "linhas_teste": 25976,
+    "ausentes_treino_antes": 310,
+    "ausentes_teste_antes": 83,
+    "mediana_atraso_chegada": 0.0,
+    "colunas_descartadas": [
+      "Unnamed: 0",
+      "id"
+    ],
+    "n_features": 27,
+    "features": [
+      "numericas__Age",
+      "numericas__Flight Distance",
+      "numericas__Departure Delay in Minutes",
+      "numericas__Arrival Delay in Minutes",
+      "ordinais__Inflight wifi service",
+      "ordinais__Departure/Arrival time convenient",
+      "ordinais__Ease of Online booking",
+      "ordinais__Gate location",
+      "ordinais__Food and drink",
+      "ordinais__Online boarding",
+      "ordinais__Seat comfort",
+      "ordinais__Inflight entertainment",
+      "ordinais__On-board service",
+      "ordinais__Leg room service",
+      "ordinais__Baggage handling",
+      "ordinais__Checkin service",
+      "ordinais__Inflight service",
+      "ordinais__Cleanliness",
+      "nominais__Gender_Female",
+      "nominais__Gender_Male",
+      "nominais__Customer Type_Loyal Customer",
+      "nominais__Customer Type_disloyal Customer",
+      "nominais__Type of Travel_Business travel",
+      "nominais__Type of Travel_Personal Travel",
+      "nominais__Class_Business",
+      "nominais__Class_Eco",
+      "nominais__Class_Eco Plus"
+    ],
+    "shape_treino_transformado": [
+      103904,
+      27
+    ],
+    "shape_teste_transformado": [
+      25976,
+      27
+    ]
+  },
+  "taxi": {
+    "linhas_treino": 393,
+    "linhas_teste": 169,
+    "ausentes_treino_antes": 0,
+    "ausentes_teste_antes": 0,
+    "medianas_treino": {
+      "Trip_Distance_km": 26.7,
+      "Passenger_Count": 3.0,
+      "Base_Fare": 3.61,
+      "Per_Km_Rate": 1.21,
+      "Per_Minute_Rate": 0.28,
+      "Trip_Duration_Minutes": 61.93,
+      "Custo_Estimado": 51.0291
+    },
+    "modas_treino": {
+      "Time_of_Day": "Afternoon",
+      "Day_of_Week": "Weekday",
+      "Traffic_Conditions": "Medium",
+      "Weather": "Clear"
+    },
+    "n_features": 19,
+    "features": [
+      "numericas__Trip_Distance_km",
+      "numericas__Passenger_Count",
+      "numericas__Base_Fare",
+      "numericas__Per_Km_Rate",
+      "numericas__Per_Minute_Rate",
+      "numericas__Trip_Duration_Minutes",
+      "numericas__Custo_Estimado",
+      "nominais__Time_of_Day_Afternoon",
+      "nominais__Time_of_Day_Evening",
+      "nominais__Time_of_Day_Morning",
+      "nominais__Time_of_Day_Night",
+      "nominais__Day_of_Week_Weekday",
+      "nominais__Day_of_Week_Weekend",
+      "nominais__Traffic_Conditions_High",
+      "nominais__Traffic_Conditions_Low",
+      "nominais__Traffic_Conditions_Medium",
+      "nominais__Weather_Clear",
+      "nominais__Weather_Rain",
+      "nominais__Weather_Snow"
+    ],
+    "shape_treino_transformado": [
+      393,
+      19
+    ],
+    "shape_teste_transformado": [
+      169,
+      19
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "problema": "regressao_taxi",
+  "tecnica": "baseline",
+  "modelo": "Arvore de Decisao (unica)",
+  "parametros": {
+    "modelo": "Arvore de Decisao (unica)"
+  },
+  "cv": {
+    "cv_rmse_media": 12.04216051832655,
+    "cv_rmse_dp": 4.289116053341449,
+    "cv_mae_media": 2.399305769195309,
+    "cv_mae_dp": 0.9574349389206499,
+    "cv_r2_media": 0.9042245124448776,
+    "cv_r2_dp": 0.058182135118108866,
+    "cv_folds": 5
+  },
+  "teste": {
+    "rmse": 11.2935178502127,
+    "mae": 2.1461415993551527,
+    "medae": 0.256299999999996,
+    "r2": 0.9413072520953982,
+    "mape_pct": 1.740194740071788,
+    "rmse_regulares": 2.2112810768818165,
+    "mae_regulares": 0.5969341463414627
+  },
+  "tempo_treino_s": 0.001680100103840232,
+  "data_execucao": "2026-12-15T11:29:03",
+  "observacoes": "Modelo de referência (baseline) para o dataset Taxi."
+}

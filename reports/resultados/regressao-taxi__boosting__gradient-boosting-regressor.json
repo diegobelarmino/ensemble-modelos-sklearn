@@ -1,0 +1,32 @@
+{
+  "problema": "regressao_taxi",
+  "tecnica": "boosting",
+  "modelo": "Gradient Boosting Regressor",
+  "parametros": {
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "n_estimators": 300,
+    "subsample": 0.8
+  },
+  "cv": {
+    "cv_rmse_media": 7.591431775250986,
+    "cv_rmse_dp": 4.5455700119514635,
+    "cv_mae_media": 1.6792407506266358,
+    "cv_mae_dp": 0.9152305381860077,
+    "cv_r2_media": 0.9670715853435455,
+    "cv_r2_dp": 0.022560025306941078,
+    "cv_folds": 5
+  },
+  "teste": {
+    "rmse": 8.323791388524874,
+    "mae": 1.633675550577429,
+    "medae": 0.23607451399760393,
+    "r2": 0.968116328020432,
+    "mape_pct": 1.229923254837302,
+    "rmse_regulares": 0.7053665808986986,
+    "mae_regulares": 0.38878689284226065
+  },
+  "tempo_treino_s": 0.15834856033325195,
+  "data_execucao": "2026-12-15T11:32:56",
+  "observacoes": "Busca em grade de 24 combinações com CV K-fold(5) otimizando RMSE; avaliação final no holdout de teste."
+}

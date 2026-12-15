@@ -1,0 +1,29 @@
+{
+  "problema": "classificacao_airline",
+  "tecnica": "baseline",
+  "modelo": "Regressao Logistica",
+  "parametros": {
+    "modelo": "Regressao Logistica"
+  },
+  "cv": {
+    "cv_acuracia_media": 0.8752020954211572,
+    "cv_acuracia_dp": 0.0021268057863038205,
+    "cv_f1_media": 0.8530897774582373,
+    "cv_f1_dp": 0.0024514343928646724,
+    "cv_roc_auc_media": 0.926685070055769,
+    "cv_roc_auc_dp": 0.0018907619098861394,
+    "cv_folds": 5
+  },
+  "teste": {
+    "acuracia": 0.8718047428395442,
+    "precisao": 0.8692033293697978,
+    "recall": 0.8333771814434798,
+    "f1": 0.8509133237822349,
+    "roc_auc": 0.925605658904164,
+    "pr_auc": 0.9305033008996337,
+    "brier": 0.09784021035995125
+  },
+  "tempo_treino_s": 0.3444703998975456,
+  "data_execucao": "2026-12-15T11:27:19",
+  "observacoes": "Modelo individual de referência (baseline)."
+}

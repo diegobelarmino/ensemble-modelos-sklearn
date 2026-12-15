@@ -1,0 +1,31 @@
+{
+  "problema": "classificacao_airline",
+  "tecnica": "boosting",
+  "modelo": "AdaBoost Classifier",
+  "parametros": {
+    "estimator": "DecisionTreeClassifier(max_depth=3)",
+    "n_estimators": 150,
+    "learning_rate": 0.5
+  },
+  "cv": {
+    "cv_acuracia_media": 0.9425912161951966,
+    "cv_acuracia_dp": 0.0016208145708415604,
+    "cv_f1_media": 0.9329926361629526,
+    "cv_f1_dp": 0.0020621237241174317,
+    "cv_roc_auc_media": 0.9890664838196189,
+    "cv_roc_auc_dp": 0.0004941649061847275,
+    "cv_folds": 3
+  },
+  "teste": {
+    "acuracia": 0.9464120726824762,
+    "precisao": 0.9471991423210936,
+    "recall": 0.9297553275453828,
+    "f1": 0.938396176314392,
+    "roc_auc": 0.9902311026184244,
+    "pr_auc": 0.9888026387442753,
+    "brier": 0.12167425304718868
+  },
+  "tempo_treino_s": 23.619180999929085,
+  "data_execucao": "2026-12-15T11:30:48",
+  "observacoes": "CV estratificada de 3 folds; avaliação final no holdout de teste."
+}

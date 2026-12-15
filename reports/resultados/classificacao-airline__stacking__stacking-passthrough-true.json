@@ -1,0 +1,36 @@
+{
+  "problema": "classificacao_airline",
+  "tecnica": "stacking",
+  "modelo": "Stacking (passthrough=True)",
+  "parametros": {
+    "estimadores_base": [
+      "LogisticRegression(max_iter=1000)",
+      "RandomForestClassifier(n_estimators=200)",
+      "HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, max_leaf_nodes=63, l2_regularization=1.0)"
+    ],
+    "meta_estimador": "LogisticRegression(max_iter=1000)",
+    "cv_interno": 3,
+    "passthrough": true
+  },
+  "cv": {
+    "cv_acuracia_media": 0.9638319856082974,
+    "cv_acuracia_dp": 0.0009771578417099764,
+    "cv_f1_media": 0.9577466200067279,
+    "cv_f1_dp": 0.0011463701350012338,
+    "cv_roc_auc_media": 0.9945437154991588,
+    "cv_roc_auc_dp": 0.0002472785681809387,
+    "cv_folds": 3
+  },
+  "teste": {
+    "acuracia": 0.9647751770865414,
+    "precisao": 0.9712437095614666,
+    "recall": 0.9478207489257213,
+    "f1": 0.9593892858727975,
+    "roc_auc": 0.9946414377885885,
+    "pr_auc": 0.9941653247238227,
+    "brier": 0.02676068831356617
+  },
+  "tempo_treino_s": 13.238175499951467,
+  "data_execucao": "2026-12-15T11:33:19",
+  "observacoes": "Stacking com validação interna de 3 folds; CV externa de 3 folds e holdout de teste. Variante escolhida pela CV: passthrough=False."
+}

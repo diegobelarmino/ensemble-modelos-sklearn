@@ -1,0 +1,43 @@
+{
+  "problema": "regressao_taxi",
+  "tecnica": "voting",
+  "modelo": "Voting Regressor",
+  "parametros": {
+    "estimadores": [
+      "HuberRegressor(max_iter=1000)",
+      "RandomForestRegressor(n_estimators=500, max_depth=8)",
+      "GradientBoostingRegressor(n_estimators=200)"
+    ],
+    "weights": [
+      1,
+      2,
+      1
+    ],
+    "ordem_pesos": [
+      "Huber",
+      "Random Forest",
+      "Gradient Boosting"
+    ]
+  },
+  "cv": {
+    "cv_rmse_media": 8.319960884559011,
+    "cv_rmse_dp": 6.562616419169074,
+    "cv_mae_media": 1.5650300777772508,
+    "cv_mae_dp": 1.2759557612128876,
+    "cv_r2_media": 0.9542713851613556,
+    "cv_r2_dp": 0.042341043959870914,
+    "cv_folds": 5
+  },
+  "teste": {
+    "rmse": 8.753312394683311,
+    "mae": 1.4299003645836046,
+    "medae": 0.13760485261862954,
+    "r2": 0.9647409331675106,
+    "mape_pct": 0.9255296071661371,
+    "rmse_regulares": 0.2716403440062895,
+    "mae_regulares": 0.18108921710159334
+  },
+  "tempo_treino_s": 0.4100677967071533,
+  "data_execucao": "2026-12-15T11:33:23",
+  "observacoes": "Busca em grade sobre 6 conjuntos de pesos com CV K-fold(5) otimizando RMSE; avaliação final no holdout de teste."
+}

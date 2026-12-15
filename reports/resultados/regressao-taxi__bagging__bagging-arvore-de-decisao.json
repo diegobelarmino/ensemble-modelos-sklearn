@@ -1,0 +1,33 @@
+{
+  "problema": "regressao_taxi",
+  "tecnica": "bagging",
+  "modelo": "Bagging (Arvore de Decisao)",
+  "parametros": {
+    "estimator__max_depth": null,
+    "max_features": 0.8,
+    "n_estimators": 300,
+    "bootstrap": true,
+    "estimador_base": "DecisionTreeRegressor(random_state=SEED)"
+  },
+  "cv": {
+    "cv_rmse_media": 8.46226162103776,
+    "cv_rmse_dp": 5.677524126609238,
+    "cv_mae_media": 2.5355371699906266,
+    "cv_mae_dp": 1.2203568787647416,
+    "cv_r2_media": 0.9570139905405419,
+    "cv_r2_dp": 0.03544197499098844,
+    "cv_folds": 5
+  },
+  "teste": {
+    "rmse": 8.492703595824604,
+    "mae": 2.340092100908512,
+    "medae": 1.0361409999999989,
+    "r2": 0.966809186900015,
+    "mape_pct": 3.4358524404523125,
+    "rmse_regulares": 1.711056000352769,
+    "mae_regulares": 1.1819384326331162
+  },
+  "tempo_treino_s": 0.060614824295043945,
+  "data_execucao": "2026-12-15T11:29:27",
+  "observacoes": "Busca em grade 2x2x2 com CV K-fold(5) otimizando RMSE; avaliação final no holdout. Métricas gerais e restritas às corridas regulares (sem desvio de tarifa)."
+}

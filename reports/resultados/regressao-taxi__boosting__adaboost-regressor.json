@@ -1,0 +1,31 @@
+{
+  "problema": "regressao_taxi",
+  "tecnica": "boosting",
+  "modelo": "AdaBoost Regressor",
+  "parametros": {
+    "learning_rate": 0.5,
+    "n_estimators": 100,
+    "estimator": "DecisionTreeRegressor(max_depth=6)"
+  },
+  "cv": {
+    "cv_rmse_media": 10.525246251766387,
+    "cv_rmse_dp": 2.580659425770005,
+    "cv_mae_media": 2.045248291045444,
+    "cv_mae_dp": 0.7622208190454391,
+    "cv_r2_media": 0.934781804934176,
+    "cv_r2_dp": 0.010442949308058766,
+    "cv_folds": 5
+  },
+  "teste": {
+    "rmse": 6.813740740723733,
+    "mae": 1.349950337123766,
+    "medae": 0.20874230769232582,
+    "r2": 0.9786352818684786,
+    "mape_pct": 1.2672717698340838,
+    "rmse_regulares": 0.4035941013996088,
+    "mae_regulares": 0.28346619913617843
+  },
+  "tempo_treino_s": 0.15429019927978516,
+  "data_execucao": "2026-12-15T11:32:56",
+  "observacoes": "Busca em grade de 12 combinações com CV K-fold(5) otimizando RMSE; avaliação final no holdout de teste."
+}
