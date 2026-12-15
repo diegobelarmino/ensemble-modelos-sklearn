@@ -17,7 +17,11 @@ projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
   regressão.
 - Persistência padronizada dos resultados em JSON e comparação final com geração automática
   do relatório em `reports/relatorio.md`.
-- Workflow de CI (lint, formatação e testes) e Dependabot.
+- Teste de independência (qui-quadrado) com V de Cramér na EDA de classificação.
+- Testes de integridade dos artefatos versionados, do relatório e da execução dos notebooks
+  (35 testes no total).
+- Workflow de CI (lint, formatação e testes) e Dependabot; actions `checkout` v7 e
+  `setup-python` v7.
 
 ## [0.1.0] - 2026-12-15
 

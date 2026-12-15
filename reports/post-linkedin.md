@@ -32,7 +32,8 @@ poucos casos de tarifa atípica.
   treino** — zero vazamento.
 - Hiperparâmetros e variantes escolhidos por validação cruzada; teste avaliado uma única
   vez no final.
-- 18 testes unitários, lint/format e CI em GitHub Actions.
+- 35 testes (unitários + integridade dos artefatos e notebooks), lint/format e CI em GitHub
+  Actions.
 - Relatório final gerado automaticamente a partir dos JSONs de resultado, com figuras e
   tabelas reprodutíveis.
 

@@ -123,7 +123,7 @@ ensemble-modelos-sklearn/
 │   ├── dados.py                leitura dos dados processados
 │   ├── avaliacao.py            métricas, CV, persistência de resultados
 │   └── graficos.py             figuras padronizadas
-├── tests/                      testes unitários (preprocessamento, métricas, resultados)
+├── tests/                      testes unitários e de integridade (artefatos + notebooks)
 ├── pyproject.toml
 ├── requirements.txt
 ├── AGENTS.md
@@ -163,8 +163,9 @@ Depois da execução, o relatório é atualizado em `reports/relatorio.md` pelo 
 
 ## Metodologia em resumo
 
-1. **EDA** por dataset (`01`, `02`): qualidade dos dados, distribuições, alvo, correlações e
-   descoberta da fórmula tarifária no Taxi; cada decisão de limpeza é justificada.
+1. **EDA** por dataset (`01`, `02`): qualidade dos dados, distribuições, alvo, correlações,
+   teste de independência do qui-quadrado com V de Cramér (classificação) e descoberta da
+   fórmula tarifária no Taxi; cada decisão de limpeza é justificada.
 2. **Pré-processamento** (`03`): `ColumnTransformer` ajustado **apenas no treino** —
    `SimpleImputer(median)` + `StandardScaler` para numéricas, `OrdinalEncoder` explícito
    `[0..5]` para avaliações de serviço, `OneHotEncoder(handle_unknown="ignore")` para
@@ -178,12 +179,46 @@ Depois da execução, o relatório é atualizado em `reports/relatorio.md` pelo 
 
 ## Testes e qualidade
 
-- 18 testes unitários cobrindo limpeza, engenharia de atributos, ausência de vazamento na
+- **35 testes**: 18 unitários (limpeza, engenharia de atributos, ausência de vazamento na
   imputação, robustez a categorias novas, dimensões dos pré-processadores, métricas,
-  serialização de resultados e validação cruzada com splitters.
+  serialização de resultados e validação cruzada com splitters), 5 de integridade dos
+  artefatos versionados e do relatório, e 12 verificações parametrizadas de execução sem
+  erros dos notebooks.
 - `ruff check` e `ruff format --check` configurados; CI no GitHub Actions em Python
   3.11, 3.12 e 3.13.
 - Notebooks executados de ponta a ponta com saídas salvas.
+
+## Auditoria: atendimento ao desafio e comparação com a referência
+
+A tabela abaixo confronta os requisitos do enunciado com o que foi entregue neste repositório
+e com o que existe na resolução de referência publicada pela Rocketseat (lida apenas para
+auditoria; nenhum código foi copiado):
+
+| Requisito / item | Nosso projeto | Resolução de referência |
+| --- | --- | --- |
+| EDA de classificação e de regressão | 2 notebooks narrados (`01`, `02`), com hipóteses e decisões justificadas | 2 notebooks exploratórios |
+| Notebook de pré-processamento | 1 notebook cobrindo os dois datasets (`03`), fit exclusivo no treino, artefatos em `data/processed/` | 2 notebooks (um por dataset) |
+| Modelagem por técnica de ensemble | 8 notebooks (`04`–`11`), um por técnica e tarefa, com baselines, CV, busca de hiperparâmetros e holdout | 8 notebooks (AdaBoost, Bagging, Voting e Stacking × 2 tarefas) |
+| Boosting além do AdaBoost | AdaBoost + HistGradientBoosting (classificação) e AdaBoost + GradientBoosting (regressão) | Apenas AdaBoost |
+| Comparação consolidada | Notebook `12` + ranking em CSV + relatório automático | Sem comparação consolidada |
+| Relatório, figuras e resultados versionados | `reports/relatorio.md`, 28 figuras PNG e 18 resultados JSON | Sem relatório ou figuras versionadas |
+| Pacote, testes e CI | `src/ensemble_modelos/`, 35 testes, `ruff` e CI em Python 3.11–3.13 | Apenas notebooks |
+| Metodologia sem vazamento | Todo ajuste no treino; teste avaliado uma única vez ao final | Pré-processadores salvos em `.pkl` e avaliação direta |
+
+**Desempenho no mesmo split oficial de teste** (valores da referência extraídos das saídas
+publicadas nos notebooks dela):
+
+| Tarefa | Métrica | Referência — melhor valor reportado | Nosso melhor modelo |
+| --- | --- | ---: | ---: |
+| Classificação (Airline) | Acurácia | 0,9380 (Stacking blending) | **0,9655** (Stacking, `passthrough=False`) |
+| Classificação (Airline) | F1 | 0,9291 (Stacking blending) | **0,9601** (Stacking, `passthrough=False`) |
+| Regressão (Taxi) | RMSE | 11,593 (Stacking vanilla) | **6,814** (AdaBoost Regressor) |
+| Regressão (Taxi) | R² | 0,9382 (Stacking vanilla) | **0,9786** (AdaBoost Regressor) |
+
+Os ganhos vêm de um pipeline ajustado apenas no treino, da engenharia de atributos
+`Custo_Estimado` no Taxi, de estimadores base mais fortes (Random Forest e
+HistGradientBoosting/GradientBoosting em vez de modelos lineares simples) e da escolha de
+hiperparâmetros por validação cruzada — não de copiar a solução de referência.
 
 ## Licença
 
